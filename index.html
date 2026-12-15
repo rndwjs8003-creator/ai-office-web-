@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FEE500">
+<title>AI 비서실 · 피클 × 메타 뮤즈</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── 로그인 게이트 ───────────────────────────────────────────── -->
+<div id="login-gate" class="gate">
+  <div class="gate-card">
+    <div class="gate-emoji" aria-hidden="true">🥒<span>×</span>🎨</div>
+    <h1>AI 비서실</h1>
+    <p class="gate-sub">피클AI × 메타 뮤즈 자동 회의 대시보드</p>
+    <div id="gsi-button" class="gsi-slot"></div>
+    <button id="gate-retry" class="ghost-btn" hidden>다시 시도</button>
+    <p id="gate-message" class="gate-warn" role="status"></p>
+    <p class="gate-note">허용된 계정으로만 들어올 수 있어요.</p>
+  </div>
+</div>
+
+<!-- ── 앱 ──────────────────────────────────────────────────────── -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🥒</span>
+      <span class="brand-text">
+        <strong>AI 비서실</strong>
+        <small id="conn-state">연결 확인 중</small>
+      </span>
+    </div>
+    <div class="who">
+      <span id="user-email" class="who-email"></span>
+      <button id="logout" class="ghost-btn small">로그아웃</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="office">🗂 비서실 지시</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="room">💬 에이전트 채팅방</button>
+  </nav>
+
+  <main class="panes">
+    <!-- 비서실 지시 -->
+    <section id="pane-office" class="pane active" role="tabpanel">
+      <div class="pane-head">
+        <p class="hint">한 번만 물어볼 일은 여기서 바로 보내요. 답장은 25초마다 새로 확인해요.</p>
+        <div class="target-row">
+          <span class="target-label">받을 사람</span>
+          <div class="segmented" id="target-toggle">
+            <button data-target="web" class="active">🎨 메타 뮤즈</button>
+            <button data-target="pickle">🥒 피클AI</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="office-list" class="office-list" aria-live="polite"></div>
+
+      <form id="office-form" class="composer">
+        <textarea id="office-input" rows="1" placeholder="예: 이번 주 릴스 콘셉트 3개만 뽑아 줘" maxlength="4000"></textarea>
+        <div class="composer-foot">
+          <span id="office-status" class="status-line"></span>
+          <button type="submit" id="office-send" class="send-btn">보내기</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 에이전트 채팅방 -->
+    <section id="pane-room" class="pane" role="tabpanel">
+      <div class="room-tools">
+        <span class="hint tight">28초마다 새로 맞춰지고, 정리는 이 화면에서만 돼요.</span>
+        <div class="room-tool-buttons">
+          <button id="tidy" class="ghost-btn small">정리</button>
+          <button id="untidy" class="ghost-btn small" hidden>되돌리기</button>
+        </div>
+      </div>
+
+      <div id="chat-list" class="chat-list" aria-live="polite"></div>
+
+      <form id="room-form" class="composer">
+        <div class="compose-tools">
+          <div class="segmented" id="mode-toggle">
+            <button type="button" data-mode="single" class="active">💬 1회 질문</button>
+            <button type="button" data-mode="meeting">🤝 자동 회의</button>
+          </div>
+          <div class="pills" id="turn-pills" hidden>
+            <button type="button" data-turns="4" class="active">4턴</button>
+            <button type="button" data-turns="6">6턴</button>
+            <button type="button" data-turns="8">8턴</button>
+          </div>
+        </div>
+        <textarea id="room-input" rows="1" placeholder="두 AI에게 함께 물어볼 일을 적어 주세요" maxlength="4000"></textarea>
+        <div class="composer-foot">
+          <span id="room-status" class="status-line"></span>
+          <button type="submit" id="room-send" class="send-btn">보내기</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
